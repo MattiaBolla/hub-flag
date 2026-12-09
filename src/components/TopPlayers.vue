@@ -24,6 +24,30 @@ const leaders = computed(() => {
 
 const scroller = ref(null)
 const next = () => scroller.value?.scrollBy({ left: scroller.value.clientWidth * 0.8, behavior: 'smooth' })
+
+// pallini sotto il carosello (telefono): quale giocatore è al centro
+const active = ref(0)
+let ticking = false
+const onScroll = () => {
+  if (ticking) return
+  ticking = true
+  requestAnimationFrame(() => {
+    ticking = false
+    const el = scroller.value
+    if (!el) return
+    const box = el.getBoundingClientRect()
+    const center = box.left + box.width / 2
+    let best = 0
+    let bestDist = Infinity
+    ;[...el.children].forEach((card, i) => {
+      const r = card.getBoundingClientRect()
+      const d = Math.abs(r.left + r.width / 2 - center)
+      if (d < bestDist) { bestDist = d; best = i }
+    })
+    active.value = best
+  })
+}
+const goTo = (i) => scroller.value?.children[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
 </script>
 
 <template>
@@ -40,12 +64,12 @@ const next = () => scroller.value?.scrollBy({ left: scroller.value.clientWidth *
       </button>
     </div>
 
-    <div ref="scroller" class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 sm:px-8 xl:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+    <div ref="scroller" @scroll.passive="onScroll" class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-[7.5vw] sm:px-8 xl:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
       <router-link
         v-for="(l, i) in leaders"
         :key="l.p.id"
         :to="`/giocatore/${l.p.id}`"
-        class="group relative isolate flex h-[23rem] w-[85vw] max-w-[34rem] shrink-0 snap-start flex-col overflow-hidden on-dark rounded-xl border border-glass p-6 shadow-glass"
+        class="group relative isolate flex h-[23rem] w-[85vw] max-w-[34rem] shrink-0 snap-center flex-col sm:snap-start overflow-hidden on-dark rounded-xl border border-glass p-6 shadow-glass"
       >
         <img :src="backgrounds[i % backgrounds.length]" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
         <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night/90 via-night/50 to-transparent"></div>
@@ -78,6 +102,19 @@ const next = () => scroller.value?.scrollBy({ left: scroller.value.clientWidth *
           <span class="hidden text-[10px] font-semibold uppercase text-white/60 sm:block">{{ positions[l.p.position] }}</span>
         </div>
       </router-link>
+    </div>
+
+    <!-- pallini: solo su telefono, indicano il giocatore al centro -->
+    <div class="mt-5 flex justify-center gap-2 sm:hidden">
+      <button
+        v-for="(l, i) in leaders"
+        :key="l.p.id"
+        :aria-label="`Vai al giocatore ${i + 1}`"
+        :aria-current="active === i"
+        class="h-2 rounded-full transition-all duration-300"
+        :class="active === i ? 'w-6 bg-brand' : 'w-2 bg-ink/25'"
+        @click="goTo(i)"
+      ></button>
     </div>
   </section>
 </template>
