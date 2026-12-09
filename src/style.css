@@ -17,6 +17,7 @@
   --bg: #eef1fb;
   --surface: rgb(255 255 255 / 0.62);        /* vetro chiaro */
   --surface-solid: #ffffff;
+  --dropdown: rgb(255 255 255 / 0.96);       /* tendine (notifiche): quasi pieno */
   --surface-2: rgb(255 255 255 / 0.55);      /* righe evidenziate / hover */
   --ink: #12142a;                            /* testo (DESIGN.md text #141414, virato al blu notte) */
   --line: rgb(18 20 42 / 0.09);
@@ -59,6 +60,7 @@ html.dark {
   --bg: #060920;
   --surface: rgb(22 28 64 / 0.55);
   --surface-2: rgb(255 255 255 / 0.06);
+  --dropdown: rgb(14 19 50 / 0.96);
   --ink: #eef0ff;
   --line: rgb(255 255 255 / 0.09);
   --glass-border: rgb(255 255 255 / 0.14);
@@ -160,6 +162,11 @@ body::before {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+/* tendina quasi piena, sopra la card di vetro */
+.card.dropdown {
+  background: var(--dropdown);
+  box-shadow: var(--shadow-lg);
 }
 a.card, button.card {
   transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s;

@@ -39,7 +39,7 @@ const desktopSupported = 'Notification' in window
     </button>
 
     <Transition name="pop">
-      <div v-if="open" class="card absolute right-0 top-10 z-40 w-[min(22rem,calc(100vw-2rem))] overflow-hidden">
+      <div v-if="open" class="card dropdown absolute right-0 top-10 z-40 w-[min(22rem,calc(100vw-2rem))] overflow-hidden">
         <div class="border-b border-line p-4">
           <p class="font-bold">Notifiche</p>
           <label v-for="o in options" :key="o.key" class="mt-3 flex cursor-pointer items-center justify-between text-sm">
