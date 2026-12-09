@@ -1,0 +1,358 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   HUB FLAG · design system "Glassmorphism" (typeui.sh pull glassmorphism,
+   vedi DESIGN.md) adattato al brand: blu #1f3bff, arancio #ff5a1f.
+
+   Regole dello stile:
+   - livelli di vetro smerigliato traslucidi (backdrop-filter blur) sopra
+     uno sfondo vivo: sfere sfocate blu e arancio fisse dietro la pagina
+   - bordi sottili luminosi (bianco semitrasparente) e ombre morbide
+   - angoli arrotondati, tipografia Plus Jakarta Sans, JetBrains Mono
+     per etichette, orari e numeri
+   - testo scuro #141414-ish su vetro chiaro, bianco sui blocchi scuri
+   Le variabili sono esposte come colori Tailwind: bg-brand, text-accent, ...
+--------------------------------------------------------------------------- */
+:root {
+  --bg: #eef1fb;
+  --surface: rgb(255 255 255 / 0.62);        /* vetro chiaro */
+  --surface-solid: #ffffff;
+  --surface-2: rgb(255 255 255 / 0.55);      /* righe evidenziate / hover */
+  --ink: #12142a;                            /* testo (DESIGN.md text #141414, virato al blu notte) */
+  --line: rgb(18 20 42 / 0.09);
+  --glass-border: rgb(255 255 255 / 0.75);   /* bordo luminoso */
+  --muted: #4d5372;
+  --brand: #1f3bff;                          /* primary del brand (DESIGN.md #1856FF) */
+  --accent: #ff5a1f;
+  --accent-ink: #c2410c;                     /* arancio per il testo su fondo chiaro (AA) */
+  --accent-soft: rgb(255 90 31 / 0.12);
+  --live: #ff5a1f;
+  --win: #ff5a1f;
+  --neg: #ea2143;                            /* danger */
+  --success: #07ca6b;
+  --night: #0b1030;
+  --tint: rgb(255 255 255 / 0.45);           /* riquadri dentro le card */
+  --bar: rgb(255 255 255 / 0.55);            /* header e fascia che scorre */
+  --chip: rgb(255 255 255 / 0.5);
+  --chip-hover: rgb(255 255 255 / 0.8);
+  --card-hover: rgb(255 255 255 / 0.75);
+  --orb-a: rgb(31 59 255 / 0.5);
+  --orb-b: rgb(255 90 31 / 0.42);
+  --orb-c: rgb(31 59 255 / 0.28);
+  --orb-d: rgb(255 90 31 / 0.22);
+  --base-a: #eef1fb;
+  --base-b: #f7f1f4;
+
+  --blur: blur(22px) saturate(1.6);
+  --shadow: 0 10px 30px -12px rgb(18 20 42 / 0.22), 0 1px 0 rgb(255 255 255 / 0.6) inset;
+  --shadow-lg: 0 24px 60px -20px rgb(18 20 42 / 0.35), 0 1px 0 rgb(255 255 255 / 0.6) inset;
+  --radius: 1.25rem;
+  --slant: -8.5deg;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Tema scuro ("negativo"): stesse regole del vetro, su blu notte.
+   Si attiva con la classe .dark su <html> (bottone sole/luna in basso a destra).
+--------------------------------------------------------------------------- */
+html.dark {
+  --bg: #060920;
+  --surface: rgb(22 28 64 / 0.55);
+  --surface-2: rgb(255 255 255 / 0.06);
+  --ink: #eef0ff;
+  --line: rgb(255 255 255 / 0.09);
+  --glass-border: rgb(255 255 255 / 0.14);
+  --muted: #a6acd0;
+  --accent-ink: #ff7a45;                     /* arancio leggibile su fondo scuro */
+  --accent-soft: rgb(255 90 31 / 0.16);
+  --tint: rgb(255 255 255 / 0.04);
+  --bar: rgb(10 14 40 / 0.6);
+  --chip: rgb(255 255 255 / 0.06);
+  --chip-hover: rgb(255 255 255 / 0.12);
+  --card-hover: rgb(30 38 84 / 0.7);
+  --orb-a: rgb(31 59 255 / 0.45);
+  --orb-b: rgb(255 90 31 / 0.25);
+  --orb-c: rgb(31 59 255 / 0.3);
+  --orb-d: rgb(255 90 31 / 0.15);
+  --base-a: #060920;
+  --base-b: #0b1030;
+  --shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.08) inset;
+  --shadow-lg: 0 24px 60px -20px rgb(0 0 0 / 0.75), 0 1px 0 rgb(255 255 255 / 0.1) inset;
+  color-scheme: dark;
+}
+html.dark .chip.is-ink.is-active { background: #fff; color: var(--night); }
+html.dark ::placeholder { color: var(--muted); }
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-bar: var(--bar);
+  --color-glass: var(--glass-border);
+  --color-success: var(--success);
+  --shadow-glass: var(--shadow);
+  --color-ink: var(--ink);
+  --color-night: var(--night);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-live: var(--live);
+  --color-win: var(--win);
+  --color-neg: var(--neg);
+}
+
+html {
+  background-color: var(--bg);
+  color-scheme: light;
+}
+/* passaggio morbido tra i due temi */
+html.theme-anim, html.theme-anim * {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
+}
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+/* sfondo vivo e fisso dietro il vetro: sfere sfocate dei colori del brand */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 42% at 12% 18%, var(--orb-a), transparent 70%),
+    radial-gradient(32% 38% at 88% 12%, var(--orb-b), transparent 70%),
+    radial-gradient(40% 45% at 78% 78%, var(--orb-c), transparent 70%),
+    radial-gradient(30% 35% at 20% 88%, var(--orb-d), transparent 70%),
+    linear-gradient(160deg, var(--base-a), var(--base-b) 60%, var(--base-a));
+  filter: blur(10px);
+}
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* l'arancio usato come testo su fondo chiaro diventa più scuro per il contrasto;
+   nei blocchi scuri (.on-dark) torna arancio pieno */
+.text-accent { color: var(--accent-ink); }
+.on-dark .text-accent,
+.text-accent.on-dark { color: var(--accent); }
+.on-dark { color: #fff; }
+
+@layer components {
+/* card: vetro chiaro smerigliato con bordo luminoso */
+.card {
+  background: var(--surface);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+a.card, button.card {
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s;
+}
+a.card:hover, button.card:hover {
+  transform: translateY(-3px);
+  background: var(--card-hover);
+  box-shadow: var(--shadow-lg);
+}
+
+/* vetro scuro da appoggiare sopra foto e blocchi scuri */
+.glass {
+  background: rgb(11 16 48 / 0.38);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.18) inset;
+  color: #fff;
+}
+
+/* velatura blu del brand sopra le foto */
+.brand-tint {
+  background: linear-gradient(120deg, rgb(31 59 255 / 0.55), rgb(31 59 255 / 0.15) 60%, transparent);
+  mix-blend-mode: multiply;
+}
+
+/* blocchi scuri (hero, footer): blu notte con sfere di colore sfocate */
+.block-night,
+.block-brand {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(45% 70% at 85% 20%, rgb(255 90 31 / 0.45), transparent 70%),
+    radial-gradient(55% 80% at 10% 90%, rgb(31 59 255 / 0.75), transparent 70%),
+    var(--night);
+}
+.block-brand {
+  background:
+    radial-gradient(40% 60% at 90% 15%, rgb(255 90 31 / 0.55), transparent 70%),
+    radial-gradient(60% 80% at 0% 100%, rgb(11 16 48 / 0.7), transparent 70%),
+    linear-gradient(135deg, #1f3bff, #3a2fd8 55%, #0b1030);
+}
+.stripes { }
+
+/* titoli grandi: puliti, compatti */
+.display {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.heading {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+/* etichette piccole in mono maiuscolo */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.section-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+.section-title .bar {
+  flex: 1;
+  height: 1px;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(90deg, rgb(18 20 42 / 0.25), transparent);
+}
+
+/* bottone principale: pillola blu lucida */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.4rem;
+  color: #fff;
+  background: linear-gradient(180deg, #3b55ff, var(--brand));
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 9999px;
+  box-shadow: 0 10px 24px -8px rgb(31 59 255 / 0.6), 0 1px 0 rgb(255 255 255 / 0.4) inset;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), gap 0.25s;
+}
+.cta:hover {
+  gap: 0.9rem;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgb(31 59 255 / 0.7), 0 1px 0 rgb(255 255 255 / 0.4) inset;
+}
+.cta:active { transform: translateY(0); }
+
+/* chip / tab: pillole di vetro, attive piene di blu */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  background: var(--chip);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 4px 14px -8px rgb(18 20 42 / 0.25);
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
+}
+.chip:hover { background: var(--chip-hover); transform: translateY(-1px); }
+.chip.is-active {
+  background: var(--brand);
+  border-color: rgb(255 255 255 / 0.4);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgb(31 59 255 / 0.65);
+}
+.chip.is-ink.is-active { background: var(--ink); box-shadow: 0 8px 20px -8px rgb(18 20 42 / 0.5); }
+
+/* elementi obliqui (badge): l'inclinazione del logo resta come dettaglio */
+.slant {
+  border-radius: 0.35rem !important;
+  transform: skewX(var(--slant));
+}
+.dash {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.3rem;
+  background: var(--accent);
+  border-radius: 0.1rem;
+  transform: skewX(var(--slant));
+  flex-shrink: 0;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); }
+
+/* pallino "live" che pulsa */
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--live);
+  box-shadow: 0 0 0 0 rgb(255 90 31 / 0.6);
+  animation: pulse 1.6s infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.score-flash { animation: scoreflash 2s ease-out; }
+@keyframes scoreflash {
+  0%, 30% { background: var(--accent); color: #fff; }
+  100% { background: transparent; }
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  color: var(--ink);
+  transition: background-color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.icon-btn:hover {
+  border-color: var(--glass-border);
+  background: var(--chip-hover);
+}
+}
+
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
