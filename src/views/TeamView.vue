@@ -96,30 +96,6 @@ const teamLeaders = computed(() => {
         </div>
       </div>
 
-      <!-- statistiche giocatori: top 3 della squadra per categoria -->
-      <div>
-        <div class="mb-6 flex items-end gap-6">
-          <div><p class="label text-muted">Statistiche</p><h2 class="mt-1 heading text-2xl">I migliori della squadra</h2></div>
-          <span class="mb-3 h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent"></span>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div v-for="c in teamLeaders" :key="c.label" class="card overflow-hidden">
-            <p class="px-5 pt-4 pb-3 text-sm font-bold">{{ c.label }}</p>
-            <ol class="divide-y divide-line border-t border-line">
-              <li v-for="(r, i) in c.top" :key="r.p.id">
-                <router-link :to="`/giocatore/${r.p.id}`" class="flex items-center gap-3 px-5 py-2.5 transition hover:bg-surface-2">
-                  <span class="w-4 text-xs font-bold text-muted tabular">{{ i + 1 }}</span>
-                  <PlayerAvatar :player="r.p" class="h-8 w-8 text-[10px]" />
-                  <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ r.p.firstName[0] }}. {{ r.p.lastName }}</span>
-                  <span class="text-lg font-bold tabular" :class="i === 0 ? 'text-accent' : ''">{{ r.v }}</span>
-                </router-link>
-              </li>
-              <li v-if="!c.top.length" class="px-5 py-4 text-sm text-muted">Ancora nessun dato.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-
       <div class="grid items-start gap-6 lg:grid-cols-2">
         <div class="space-y-6">
           <!-- classifica: solo le righe attorno alla squadra, evidenziata -->
@@ -146,6 +122,24 @@ const teamLeaders = computed(() => {
             />
             <StandingsTable v-else compact :competition="team.competition" :girone="team.girone" :highlight="[team.id]" />
             <router-link :to="`/campionati?c=${team.competition}`" class="label block border-t border-line px-6 py-3 text-accent hover:underline">Classifica completa ↗</router-link>
+          </div>
+
+          <!-- top 3 dei giocatori della squadra, sotto la classifica -->
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div v-for="c in teamLeaders" :key="c.label" class="card overflow-hidden">
+              <p class="px-5 pt-4 pb-3 text-sm font-bold">{{ c.label }}</p>
+              <ol class="divide-y divide-line border-t border-line">
+                <li v-for="(r, i) in c.top" :key="r.p.id">
+                  <router-link :to="`/giocatore/${r.p.id}`" class="flex items-center gap-3 px-5 py-2.5 transition hover:bg-surface-2">
+                    <span class="w-4 text-xs font-bold text-muted tabular">{{ i + 1 }}</span>
+                    <PlayerAvatar :player="r.p" class="h-8 w-8 text-[10px]" />
+                    <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ r.p.firstName[0] }}. {{ r.p.lastName }}</span>
+                    <span class="text-lg font-bold tabular" :class="i === 0 ? 'text-accent' : ''">{{ r.v }}</span>
+                  </router-link>
+                </li>
+                <li v-if="!c.top.length" class="px-5 py-4 text-sm text-muted">Ancora nessun dato.</li>
+              </ol>
+            </div>
           </div>
 
           <div v-if="upcoming.length" class="card overflow-hidden">
