@@ -12,6 +12,7 @@ import FollowButton from '../components/FollowButton.vue'
 import PlayerAvatar from '../components/PlayerAvatar.vue'
 import Marquee from '../components/Marquee.vue'
 import StandingsTable from '../components/StandingsTable.vue'
+import TeamLeaders from '../components/TeamLeaders.vue'
 
 const route = useRoute()
 const { matches } = inject('matchcenter')
@@ -124,23 +125,8 @@ const teamLeaders = computed(() => {
             <router-link :to="`/campionati?c=${team.competition}`" class="label block border-t border-line px-6 py-3 text-accent hover:underline">Classifica completa ↗</router-link>
           </div>
 
-          <!-- top 3 dei giocatori della squadra, sotto la classifica -->
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div v-for="c in teamLeaders" :key="c.label" class="card overflow-hidden">
-              <p class="px-5 pt-4 pb-3 text-sm font-bold">{{ c.label }}</p>
-              <ol class="divide-y divide-line border-t border-line">
-                <li v-for="(r, i) in c.top" :key="r.p.id">
-                  <router-link :to="`/giocatore/${r.p.id}`" class="flex items-center gap-3 px-5 py-2.5 transition hover:bg-surface-2">
-                    <span class="w-4 text-xs font-bold text-muted tabular">{{ i + 1 }}</span>
-                    <PlayerAvatar :player="r.p" class="h-8 w-8 text-[10px]" />
-                    <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ r.p.firstName[0] }}. {{ r.p.lastName }}</span>
-                    <span class="text-lg font-bold tabular" :class="i === 0 ? 'text-accent' : ''">{{ r.v }}</span>
-                  </router-link>
-                </li>
-                <li v-if="!c.top.length" class="px-5 py-4 text-sm text-muted">Ancora nessun dato.</li>
-              </ol>
-            </div>
-          </div>
+          <!-- top 3 dei giocatori: su computer sotto la classifica -->
+          <TeamLeaders :leaders="teamLeaders" class="hidden lg:grid" />
 
           <div v-if="upcoming.length" class="card overflow-hidden">
             <p class="px-6 pt-5 pb-3 font-bold">Prossime partite</p>
@@ -152,6 +138,9 @@ const teamLeaders = computed(() => {
           <div class="divide-y divide-line border-t border-line"><MatchRow v-for="m in played" :key="m.id" :match="m" /></div>
         </div>
       </div>
+
+      <!-- su telefono le top 3 vanno dopo classifica e partite -->
+      <TeamLeaders :leaders="teamLeaders" class="grid lg:hidden" />
     </div>
   </template>
   <div v-else class="mx-auto max-w-7xl px-5 pt-24 pb-20 text-center"><p class="display text-5xl">Squadra non trovata.</p></div>
