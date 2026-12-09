@@ -40,7 +40,7 @@ const found = computed(() => {
 </script>
 
 <template>
-  <PageHero :image="current.id === 'f3' ? images.celebrate : images.action" eyebrow="Leader della stagione" title="Gioca" accent="tori." small />
+  <PageHero :image="current.id === 'f3' ? images.celebrate : images.action" eyebrow="Leader della stagione" title="Statis" accent="tiche." small />
 
   <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8">
     <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

@@ -15,7 +15,8 @@ const routes = [
   { path: '/classifica', redirect: '/campionati' },
   { path: '/squadre', component: TeamsView },
   { path: '/squadra/:id', component: TeamView },
-  { path: '/giocatori', component: PlayersView },
+  { path: '/statistiche', component: PlayersView },
+  { path: '/giocatori', redirect: '/statistiche' },
   { path: '/giocatore/:id', component: PlayerView },
   { path: '/:pathMatch(.*)*', component: NotFoundView },
 ]
