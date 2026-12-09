@@ -5,6 +5,7 @@ import { teamsById, competitions } from '../assets/data/teams.js'
 import { rosterOf, positions } from '../assets/js/players.js'
 import { images } from '../assets/data/images.js'
 import { computeStandings } from '../assets/js/standings.js'
+import { seasonStats } from '../assets/js/playerStats.js'
 import TeamLogo from '../components/TeamLogo.vue'
 import MatchRow from '../components/MatchRow.vue'
 import FollowButton from '../components/FollowButton.vue'
@@ -28,6 +29,28 @@ const standing = computed(() => {
 const overallPos = computed(() => computeStandings(matches, team.value.competition).findIndex((r) => r.team === route.params.id) + 1)
 // classifica nella scheda: generale (parziale, attorno alla squadra) o del girone
 const table = ref('generale')
+
+// statistiche dei giocatori della squadra: top 3 per ogni categoria
+const categories = [
+  { label: 'Passaggi completati', unit: 'comp', value: (s) => s.comp },
+  { label: 'Ricezioni completate', unit: 'ric', value: (s) => s.rec },
+  { label: 'Touchdown', unit: 'TD', value: (s) => s.recTd + s.rushTd + s.defTd },
+  { label: 'Flag strappate', unit: 'flag', value: (s) => s.flags },
+  { label: 'Intercetti', unit: 'INT', value: (s) => s.defInt },
+  { label: 'Pick six', unit: 'pick 6', value: (s) => s.defTd },
+  { label: 'Sack', unit: 'sack', value: (s) => s.sacks },
+]
+const teamLeaders = computed(() => {
+  const rows = roster.value.map((p) => ({ p, s: seasonStats(matches, p.id) }))
+  return categories.map((c) => ({
+    ...c,
+    top: rows
+      .map((r) => ({ p: r.p, v: c.value(r.s) }))
+      .filter((r) => r.v > 0)
+      .sort((a, b) => b.v - a.v)
+      .slice(0, 3),
+  }))
+})
 </script>
 
 <template>
@@ -50,7 +73,6 @@ const table = ref('generale')
           <div><p class="text-5xl font-bold leading-none text-accent tabular">{{ overallPos }}°</p><p class="mt-1 text-xs text-white/70">classifica generale</p></div>
           <div><p class="text-5xl font-bold leading-none text-accent tabular">{{ standing.pos }}°</p><p class="mt-1 text-xs text-white/70">nel girone {{ team.girone }}</p></div>
           <div><p class="text-5xl font-bold leading-none text-accent tabular">{{ standing.won }}-{{ standing.lost }}</p><p class="mt-1 text-xs text-white/70">vittorie - sconfitte</p></div>
-          <div><p class="text-5xl font-bold leading-none text-accent tabular">{{ standing.pf }}</p><p class="mt-1 text-xs text-white/70">punti fatti</p></div>
           <router-link :to="`/campionati?c=${team.competition}`" class="cta ml-auto">Classifica del girone <span>↗</span></router-link>
         </div>
       </div>
@@ -71,6 +93,30 @@ const table = ref('generale')
             <p class="mt-4 truncate font-semibold">{{ p.firstName[0] }}. {{ p.lastName }}</p>
             <p class="truncate text-xs text-muted">{{ positions[p.position] }}</p>
           </router-link>
+        </div>
+      </div>
+
+      <!-- statistiche giocatori: top 3 della squadra per categoria -->
+      <div>
+        <div class="mb-6 flex items-end gap-6">
+          <div><p class="label text-muted">Statistiche</p><h2 class="mt-1 heading text-2xl">I migliori della squadra</h2></div>
+          <span class="mb-3 h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent"></span>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div v-for="c in teamLeaders" :key="c.label" class="card overflow-hidden">
+            <p class="px-5 pt-4 pb-3 text-sm font-bold">{{ c.label }}</p>
+            <ol class="divide-y divide-line border-t border-line">
+              <li v-for="(r, i) in c.top" :key="r.p.id">
+                <router-link :to="`/giocatore/${r.p.id}`" class="flex items-center gap-3 px-5 py-2.5 transition hover:bg-surface-2">
+                  <span class="w-4 text-xs font-bold text-muted tabular">{{ i + 1 }}</span>
+                  <PlayerAvatar :player="r.p" class="h-8 w-8 text-[10px]" />
+                  <span class="min-w-0 flex-1 truncate text-sm font-semibold">{{ r.p.firstName[0] }}. {{ r.p.lastName }}</span>
+                  <span class="text-lg font-bold tabular" :class="i === 0 ? 'text-accent' : ''">{{ r.v }}</span>
+                </router-link>
+              </li>
+              <li v-if="!c.top.length" class="px-5 py-4 text-sm text-muted">Ancora nessun dato.</li>
+            </ol>
+          </div>
         </div>
       </div>
 
