@@ -61,6 +61,9 @@ const tones = {
 </template>
 
 <style scoped>
+.toast.glass {
+  background: rgb(11 16 48 / 0.96);
+}
 .toast-enter-active,
 .toast-leave-active {
   transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
