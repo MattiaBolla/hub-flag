@@ -3,7 +3,6 @@ import { computed, ref, onMounted } from 'vue'
 defineProps({ modelValue: Number })
 const emit = defineEmits(['update:modelValue'])
 
-// giorni da -30 a +14 rispetto a oggi (gironi, bowl e Final 8)
 const days = computed(() =>
   Array.from({ length: 45 }, (_, i) => {
     const offset = i - 30
@@ -16,7 +15,6 @@ const days = computed(() =>
     }
   }),
 )
-// all'apertura la striscia si posiziona sul giorno scelto
 const strip = ref(null)
 onMounted(() => {
   const el = strip.value?.querySelector('[data-active]')

@@ -1,10 +1,5 @@
 import { rosterOf } from './players.js'
 
-// ---------------------------------------------------------------------------
-// Le statistiche mostrate nell'app (stesso elenco ovunque: partita,
-// scheda giocatore, classifiche). group: QB = quarterback, WR = ricevitori,
-// DIF = difesa. value legge il numero dalle statistiche del giocatore.
-// ---------------------------------------------------------------------------
 export const STATS = [
   { id: 'comp', unit: 'completati', group: 'QB', label: 'Passaggi completati', short: 'Comp', value: (s) => s.comp },
   { id: 'passTd', unit: 'TD pass', group: 'QB', label: 'Touchdown pass', short: 'TD pass', value: (s) => s.passTd },
@@ -18,7 +13,6 @@ export const STATS = [
 ]
 export const GROUPS = { QB: 'Quarterback', WR: 'Ricevitori', DIF: 'Difesa' }
 
-// somma le statistiche di un giocatore su tutte le partite giocate (anche live)
 export function seasonStats(matches, playerId) {
   const tot = { games: 0, passYds: 0, comp: 0, att: 0, passTd: 0, int: 0, rec: 0, recYds: 0, recTd: 0, rushYds: 0, rushTd: 0, flags: 0, sacks: 0, defInt: 0, defTd: 0 }
   matches.forEach((m) => {
@@ -30,7 +24,6 @@ export function seasonStats(matches, playerId) {
   return tot
 }
 
-// totali di squadra in una partita (somma dei giocatori)
 export function teamTotals(match, side) {
   const tot = Object.fromEntries(STATS.map((d) => [d.id, 0]))
   rosterOf(match[side]).forEach((p) => {
@@ -40,7 +33,6 @@ export function teamTotals(match, side) {
   return tot
 }
 
-// riga leggibile con le statistiche non nulle (max n voci)
 export function statLine(s, n = 3) {
   if (!s) return ''
   return STATS.filter((d) => d.value(s))

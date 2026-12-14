@@ -5,10 +5,8 @@ import { rosterOf } from '../assets/js/players.js'
 import { STATS, GROUPS } from '../assets/js/playerStats.js'
 import TeamLogo from './TeamLogo.vue'
 
-// statistiche individuali della partita, divise per reparto (box score)
 const props = defineProps({ match: { type: Object, required: true } })
 
-// una tabella per reparto con le statistiche scelte per l'app
 const sections = Object.entries(GROUPS).map(([group, title]) => {
   const cols = STATS.filter((d) => d.group === group)
   return {

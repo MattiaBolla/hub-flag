@@ -7,16 +7,15 @@ import TeamLogo from './TeamLogo.vue'
 
 const props = defineProps({
   competition: { type: String, required: true },
-  girone: { type: String, default: null }, // vuoto = classifica generale
+  girone: { type: String, default: null },
   compact: Boolean,
   highlight: { type: Array, default: () => [] },
-  qualify: { type: Number, default: 0 }, // quante squadre evidenziare (es. Final 8)
-  limit: { type: Number, default: 0 }, // mostra solo le prime N
-  around: { type: Number, default: 0 }, // mostra N righe attorno alla prima squadra evidenziata
+  qualify: { type: Number, default: 0 },
+  limit: { type: Number, default: 0 },
+  around: { type: Number, default: 0 },
 })
 const { matches } = useMatchCenter()
 const rows = computed(() => {
-  // pos = posizione reale in classifica (resta giusta anche se mostriamo solo una parte)
   const all = computeStandings(matches, props.competition, props.girone).map((r, i) => ({ ...r, pos: i }))
   if (props.around && props.highlight.length) {
     const at = Math.max(0, all.findIndex((r) => r.team === props.highlight[0]))
@@ -51,7 +50,6 @@ const qualified = (i) => props.qualify && i < props.qualify
     </thead>
     <tbody>
       <template v-for="r in rows" :key="r.team">
-        <!-- linea che separa la zona qualificazione -->
         <tr v-if="qualify && r.pos === qualify" class="border-t-2 border-accent/60">
           <td :colspan="20" class="px-6 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted">Fuori dalla Final 8</td>
         </tr>
@@ -94,12 +92,10 @@ const qualified = (i) => props.qualify && i < props.qualify
 </template>
 
 <style scoped>
-/* zona Final 8: fondo blu leggero e barra laterale */
 .qualified {
   background: rgb(31 59 255 / 0.1);
   box-shadow: inset 3px 0 0 var(--brand);
 }
-/* squadra evidenziata (es. nella scheda squadra) */
 .is-highlight {
   background: rgb(255 90 31 / 0.14);
   box-shadow: inset 4px 0 0 var(--accent);

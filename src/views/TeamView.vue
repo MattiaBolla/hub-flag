@@ -26,12 +26,9 @@ const standing = computed(() => {
   const i = rows.findIndex((r) => r.team === route.params.id)
   return { ...rows[i], pos: i + 1 }
 })
-// posizione nella classifica generale (gironi + interdivisionali)
 const overallPos = computed(() => computeStandings(matches, team.value.competition).findIndex((r) => r.team === route.params.id) + 1)
-// classifica nella scheda: generale (parziale, attorno alla squadra) o del girone
 const table = ref('generale')
 
-// statistiche dei giocatori della squadra: top 3 per ogni categoria
 const categories = [
   { label: 'Passaggi completati', unit: 'comp', value: (s) => s.comp },
   { label: 'Ricezioni completate', unit: 'ric', value: (s) => s.rec },
@@ -81,7 +78,6 @@ const teamLeaders = computed(() => {
     <Marquee :items="[team.name, competitions[team.competition].fullName, team.girone, team.city].filter(Boolean)" outline />
 
     <div class="mx-auto max-w-7xl space-y-12 px-5 py-12 sm:px-8">
-      <!-- rosa -->
       <div>
         <div class="mb-6 flex items-end gap-6">
           <div><p class="label text-muted">Roster</p><h2 class="mt-1 heading text-2xl">La rosa</h2></div>
@@ -99,7 +95,6 @@ const teamLeaders = computed(() => {
 
       <div class="grid items-start gap-6 lg:grid-cols-2">
         <div class="space-y-6">
-          <!-- classifica: solo le righe attorno alla squadra, evidenziata -->
           <div id="classifica" class="card overflow-hidden">
             <div class="flex flex-wrap items-center gap-3 px-6 pt-5 pb-3">
               <p class="font-bold">Classifica</p>
@@ -125,7 +120,6 @@ const teamLeaders = computed(() => {
             <router-link :to="`/campionati?c=${team.competition}`" class="label block border-t border-line px-6 py-3 text-accent hover:underline">Classifica completa ↗</router-link>
           </div>
 
-          <!-- top 3 dei giocatori: su computer sotto la classifica -->
           <TeamLeaders :leaders="teamLeaders" class="hidden lg:grid" />
 
           <div v-if="upcoming.length" class="card overflow-hidden">
@@ -139,7 +133,6 @@ const teamLeaders = computed(() => {
         </div>
       </div>
 
-      <!-- su telefono le top 3 vanno dopo classifica e partite -->
       <TeamLeaders :leaders="teamLeaders" class="grid lg:hidden" />
     </div>
   </template>

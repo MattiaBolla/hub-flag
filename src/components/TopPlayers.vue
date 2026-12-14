@@ -12,7 +12,6 @@ import PlayerAvatar from './PlayerAvatar.vue'
 const { matches } = useMatchCenter()
 const backgrounds = [images.referee, images.women, images.action, images.celebrate, images.ball, images.field]
 
-// i "leader" della stagione: miglior QB, ricevitori e difensori
 const leaders = computed(() => {
   const all = players.map((p) => ({ p, s: seasonStats(matches, p.id) }))
   const top = (fn, n) => [...all].sort((a, b) => fn(b) - fn(a)).slice(0, n)
@@ -25,7 +24,6 @@ const leaders = computed(() => {
 const scroller = ref(null)
 const next = () => scroller.value?.scrollBy({ left: scroller.value.clientWidth * 0.8, behavior: 'smooth' })
 
-// pallini sotto il carosello (telefono): quale giocatore è al centro
 const active = ref(0)
 let ticking = false
 const onScroll = () => {
@@ -104,7 +102,6 @@ const goTo = (i) => scroller.value?.children[i]?.scrollIntoView({ behavior: 'smo
       </router-link>
     </div>
 
-    <!-- pallini: solo su telefono, indicano il giocatore al centro -->
     <div class="mt-5 flex justify-center gap-2 sm:hidden">
       <button
         v-for="(l, i) in leaders"

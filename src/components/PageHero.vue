@@ -1,11 +1,9 @@
 <script setup>
-// intestazione di pagina: blocco blu notte con strisce oblique,
-// titolo enorme e foto incorniciata a destra (stile Pulse)
 defineProps({
   image: String,
   eyebrow: String,
   title: String,
-  accent: String, // parte del titolo in arancio
+  accent: String,
   small: Boolean,
 })
 </script>

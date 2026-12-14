@@ -4,7 +4,6 @@ import { scoreTimeline } from '../assets/js/matchStats.js'
 import { HALF_LENGTH } from '../assets/js/engine.js'
 import { teamsById } from '../assets/data/teams.js'
 
-// andamento del punteggio nel tempo (linea a gradini): casa in lime, ospiti in bianco
 const props = defineProps({ match: { type: Object, required: true } })
 const W = 600
 const H = 180
@@ -32,7 +31,6 @@ const path = (side) => {
       <span class="flex items-center gap-2"><span class="h-1 w-5 bg-ink"></span>{{ teamsById[match.away].short }}</span>
     </div>
     <svg :viewBox="`0 0 ${W} ${H}`" class="h-44 w-full" preserveAspectRatio="none" role="img" aria-label="Andamento del punteggio">
-      <!-- metà partita -->
       <line :x1="x(HALF_LENGTH)" :x2="x(HALF_LENGTH)" :y1="PAD" :y2="H - PAD" stroke="var(--line)" stroke-dasharray="4 4" />
       <line :x1="PAD" :x2="W - PAD" :y1="H - PAD" :y2="H - PAD" stroke="var(--line)" />
       <path :d="path('away')" fill="none" stroke="var(--ink)" stroke-width="2.5" vector-effect="non-scaling-stroke" />

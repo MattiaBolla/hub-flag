@@ -1,5 +1,4 @@
 <script setup>
-// marchio a puntini (cerchio di pallini lime), richiama la reference grafica
 defineProps({ size: { type: Number, default: 28 } })
 const dots = []
 for (let y = 0; y < 7; y++)

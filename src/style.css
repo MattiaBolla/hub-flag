@@ -1,39 +1,26 @@
 @import 'tailwindcss';
 
-/* ---------------------------------------------------------------------------
-   HUB FLAG · design system "Glassmorphism" (typeui.sh pull glassmorphism,
-   vedi DESIGN.md) adattato al brand: blu #1f3bff, arancio #ff5a1f.
-
-   Regole dello stile:
-   - livelli di vetro smerigliato traslucidi (backdrop-filter blur) sopra
-     uno sfondo vivo: sfere sfocate blu e arancio fisse dietro la pagina
-   - bordi sottili luminosi (bianco semitrasparente) e ombre morbide
-   - angoli arrotondati, tipografia Plus Jakarta Sans, JetBrains Mono
-     per etichette, orari e numeri
-   - testo scuro #141414-ish su vetro chiaro, bianco sui blocchi scuri
-   Le variabili sono esposte come colori Tailwind: bg-brand, text-accent, ...
---------------------------------------------------------------------------- */
 :root {
   --bg: #eef1fb;
-  --surface: rgb(255 255 255 / 0.62);        /* vetro chiaro */
+  --surface: rgb(255 255 255 / 0.62);
   --surface-solid: #ffffff;
-  --dropdown: rgb(255 255 255 / 0.96);       /* tendine (notifiche): quasi pieno */
-  --surface-2: rgb(255 255 255 / 0.55);      /* righe evidenziate / hover */
-  --ink: #12142a;                            /* testo (DESIGN.md text #141414, virato al blu notte) */
+  --dropdown: rgb(255 255 255 / 0.96);
+  --surface-2: rgb(255 255 255 / 0.55);
+  --ink: #12142a;
   --line: rgb(18 20 42 / 0.09);
-  --glass-border: rgb(255 255 255 / 0.75);   /* bordo luminoso */
+  --glass-border: rgb(255 255 255 / 0.75);
   --muted: #4d5372;
-  --brand: #1f3bff;                          /* primary del brand (DESIGN.md #1856FF) */
+  --brand: #1f3bff;
   --accent: #ff5a1f;
-  --accent-ink: #c2410c;                     /* arancio per il testo su fondo chiaro (AA) */
+  --accent-ink: #c2410c;
   --accent-soft: rgb(255 90 31 / 0.12);
   --live: #ff5a1f;
   --win: #ff5a1f;
-  --neg: #ea2143;                            /* danger */
+  --neg: #ea2143;
   --success: #07ca6b;
   --night: #0b1030;
-  --tint: rgb(255 255 255 / 0.45);           /* riquadri dentro le card */
-  --bar: rgb(255 255 255 / 0.55);            /* header e fascia che scorre */
+  --tint: rgb(255 255 255 / 0.45);
+  --bar: rgb(255 255 255 / 0.55);
   --chip: rgb(255 255 255 / 0.5);
   --chip-hover: rgb(255 255 255 / 0.8);
   --card-hover: rgb(255 255 255 / 0.75);
@@ -52,10 +39,6 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* ---------------------------------------------------------------------------
-   Tema scuro ("negativo"): stesse regole del vetro, su blu notte.
-   Si attiva con la classe .dark su <html> (bottone sole/luna in basso a destra).
---------------------------------------------------------------------------- */
 html.dark {
   --bg: #060920;
   --surface: rgb(22 28 64 / 0.55);
@@ -65,7 +48,7 @@ html.dark {
   --line: rgb(255 255 255 / 0.09);
   --glass-border: rgb(255 255 255 / 0.14);
   --muted: #a6acd0;
-  --accent-ink: #ff7a45;                     /* arancio leggibile su fondo scuro */
+  --accent-ink: #ff7a45;
   --accent-soft: rgb(255 90 31 / 0.16);
   --tint: rgb(255 255 255 / 0.04);
   --bar: rgb(10 14 40 / 0.6);
@@ -112,7 +95,6 @@ html {
   background-color: var(--bg);
   color-scheme: light;
 }
-/* passaggio morbido tra i due temi */
 html.theme-anim, html.theme-anim * {
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease !important;
 }
@@ -122,7 +104,6 @@ body {
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
-/* sfondo vivo e fisso dietro il vetro: sfere sfocate dei colori del brand */
 body::before {
   content: '';
   position: fixed;
@@ -146,15 +127,12 @@ body::before {
   outline-offset: 3px;
 }
 
-/* l'arancio usato come testo su fondo chiaro diventa più scuro per il contrasto;
-   nei blocchi scuri (.on-dark) torna arancio pieno */
 .text-accent { color: var(--accent-ink); }
 .on-dark .text-accent,
 .text-accent.on-dark { color: var(--accent); }
 .on-dark { color: #fff; }
 
 @layer components {
-/* card: vetro chiaro smerigliato con bordo luminoso */
 .card {
   background: var(--surface);
   backdrop-filter: var(--blur);
@@ -163,7 +141,6 @@ body::before {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
 }
-/* tendina quasi piena, sopra la card di vetro */
 .card.dropdown {
   background: var(--dropdown);
   box-shadow: var(--shadow-lg);
@@ -177,7 +154,6 @@ a.card:hover, button.card:hover {
   box-shadow: var(--shadow-lg);
 }
 
-/* vetro scuro da appoggiare sopra foto e blocchi scuri */
 .glass {
   background: rgb(11 16 48 / 0.38);
   backdrop-filter: var(--blur);
@@ -188,13 +164,11 @@ a.card:hover, button.card:hover {
   color: #fff;
 }
 
-/* velatura blu del brand sopra le foto */
 .brand-tint {
   background: linear-gradient(120deg, rgb(31 59 255 / 0.55), rgb(31 59 255 / 0.15) 60%, transparent);
   mix-blend-mode: multiply;
 }
 
-/* blocchi scuri (hero, footer): blu notte con sfere di colore sfocate */
 .block-night,
 .block-brand {
   position: relative;
@@ -213,7 +187,6 @@ a.card:hover, button.card:hover {
 }
 .stripes { }
 
-/* titoli grandi: puliti, compatti */
 .display {
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -223,7 +196,6 @@ a.card:hover, button.card:hover {
   font-weight: 800;
   letter-spacing: -0.03em;
 }
-/* etichette piccole in mono maiuscolo */
 .label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -243,7 +215,6 @@ a.card:hover, button.card:hover {
   background: linear-gradient(90deg, rgb(18 20 42 / 0.25), transparent);
 }
 
-/* bottone principale: pillola blu lucida */
 .cta {
   display: inline-flex;
   align-items: center;
@@ -265,7 +236,6 @@ a.card:hover, button.card:hover {
 }
 .cta:active { transform: translateY(0); }
 
-/* chip / tab: pillole di vetro, attive piene di blu */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -289,7 +259,6 @@ a.card:hover, button.card:hover {
 }
 .chip.is-ink.is-active { background: var(--ink); box-shadow: 0 8px 20px -8px rgb(18 20 42 / 0.5); }
 
-/* elementi obliqui (badge): l'inclinazione del logo resta come dettaglio */
 .slant {
   border-radius: 0.35rem !important;
   transform: skewX(var(--slant));
@@ -307,7 +276,6 @@ a.card:hover, button.card:hover {
 .tabular { font-variant-numeric: tabular-nums; }
 .mono { font-family: var(--font-mono); }
 
-/* pallino "live" che pulsa */
 .live-dot {
   width: 0.5rem;
   height: 0.5rem;
@@ -351,7 +319,6 @@ a.card:hover, button.card:hover {
   background: var(--chip-hover);
 }
 }
-
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

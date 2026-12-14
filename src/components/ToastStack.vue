@@ -12,7 +12,6 @@ const open = (t) => {
   router.push(`/partita/${t.matchId}`)
 }
 
-// colore della striscia laterale in base al tipo di evento
 const tones = {
   score: 'bg-accent',
   alert: 'bg-white',
@@ -22,7 +21,6 @@ const tones = {
 </script>
 
 <template>
-  <!-- notifiche in tempo reale: in alto a destra su desktop, in basso su mobile -->
   <div class="pointer-events-none fixed inset-x-3 bottom-20 z-50 flex flex-col-reverse gap-2 sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-20 sm:w-[22rem] sm:flex-col">
     <TransitionGroup name="toast">
       <div
@@ -79,7 +77,6 @@ const tones = {
 .toast-move {
   transition: transform 0.35s;
 }
-/* barra che si consuma in 7 secondi (durata del toast) */
 .toast-timer {
   animation: timer 7s linear forwards;
 }

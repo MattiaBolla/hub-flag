@@ -27,7 +27,6 @@ const filter = ref(route.query.filtro || 'tutte')
 watch(() => route.query.filtro, (v) => (filter.value = v || 'tutte'))
 const setFilter = (f) => router.replace({ query: f === 'tutte' ? {} : { filtro: f } })
 
-// partite del giorno scelto
 const dayMatches = computed(() => {
   const target = new Date()
   target.setDate(target.getDate() + day.value)
@@ -49,7 +48,6 @@ const visible = computed(() => {
   return dayMatches.value
 })
 
-// raggruppa per competizione e turno
 const groups = computed(() => {
   const map = new Map()
   visible.value.forEach((m) => {
@@ -61,7 +59,6 @@ const groups = computed(() => {
 })
 
 const featured = computed(() => liveMatches.value[0] || matches.find((m) => m.status === 'scheduled'))
-// classifica generale a lato: si sceglie il campionato con i due bottoni
 const sideComp = ref('senior')
 const clubGroups = [
   { id: 'senior', name: 'Flag Senior · maschile', badge: 'M', teams: teams.filter((t) => t.competition === 'senior') },
@@ -83,10 +80,8 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
 </script>
 
 <template>
-  <!-- HERO: foto e sfumatura del brand, pannelli di vetro con i numeri e la partita in evidenza -->
   <section class="block-brand on-dark relative isolate overflow-hidden">
     <img :src="images.hero" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_30%] opacity-40 mix-blend-overlay" />
-    <!-- sfere di luce sfocate -->
     <div class="orb -z-10 left-[-6rem] top-[-6rem] h-80 w-80 bg-brand"></div>
     <div class="orb -z-10 right-[8%] bottom-[-5rem] h-72 w-72 bg-accent"></div>
     <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.25fr_1fr] lg:items-end">
@@ -101,7 +96,6 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
           Risultati live, cronaca azione per azione, statistiche e classifiche dei campionati Flag Senior e F3 Femminile.
         </p>
 
-        <!-- la giornata in numeri -->
         <dl class="mt-8 grid max-w-lg grid-cols-3 gap-3">
           <div v-for="s in heroStats" :key="s.label" class="glass !rounded-2xl px-4 py-3.5">
             <dd class="mono text-3xl font-bold leading-none tabular" :class="s.accent ? 'text-accent' : ''">{{ s.value }}</dd>
@@ -118,7 +112,6 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
 
   <Marquee :items="marqueeItems" />
 
-  <!-- PARTITE -->
   <section id="partite" class="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8">
     <div class="section-title mb-8">
       <div>
@@ -177,7 +170,6 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
             <p class="font-bold">Classifica generale</p>
             <router-link :to="`/campionati?c=${sideComp}`" class="label text-accent hover:underline">Completa ↗</router-link>
           </div>
-          <!-- scelta del campionato -->
           <div class="flex gap-2 px-6 pt-3 pb-2">
             <button
               v-for="c in competitions"
@@ -190,7 +182,6 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
           <StandingsTable compact :competition="sideComp" :limit="12" :qualify="8" />
         </div>
 
-        <!-- rimando al tabellone della Final 8 -->
         <router-link
           :to="`/campionati?c=${sideComp}#final8`"
           class="card group mt-5 flex items-center gap-4 overflow-hidden p-5 transition hover:border-accent/60"
@@ -206,10 +197,8 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
     </div>
   </section>
 
-  <!-- PROTAGONISTI -->
   <TopPlayers />
 
-  <!-- SEGUI LA TUA SQUADRA -->
   <section class="mx-auto max-w-7xl px-5 py-16 sm:px-8">
     <div class="section-title mb-8">
       <div>
@@ -219,7 +208,6 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
       <span class="bar"></span>
       <router-link to="/squadre" class="cta mb-1 hidden text-sm sm:inline-flex">Tutte le squadre <span>↗</span></router-link>
     </div>
-    <!-- squadre divise per campionato: molti club hanno sia la squadra maschile sia quella femminile -->
     <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
       <div v-for="g in clubGroups" :key="g.id" class="card p-5">
         <p class="mb-4 flex items-center gap-3 font-bold">
@@ -245,7 +233,6 @@ const marqueeItems = ['Flag Senior 2026', 'F3 Flag Football Femminile', '10 giro
 </template>
 
 <style scoped>
-/* parola evidenziata nel titolo: sfumatura arancio del brand */
 .word-box {
   width: fit-content;
   padding-bottom: 0.06em;

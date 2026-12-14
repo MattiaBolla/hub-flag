@@ -1,14 +1,11 @@
 import { HALF_LENGTH } from './engine.js'
 
-// risolve un percorso relativo rispetto alla base dell'app (come nel repo di riferimento)
 export function resolveImageUrl(image) {
   if (typeof image !== 'string' || image === '') return image
   if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(image)) return image
   return `${import.meta.env.BASE_URL}${image.replace(/^\/+/, '')}`
 }
 
-
-// tempo di gioco in formato "1T 12:34" (tempo trascorso)
 export function clockLabel(m) {
   if (m.status === 'halftime') return 'Intervallo'
   if (m.status === 'finished') return 'Finale'

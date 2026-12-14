@@ -1,6 +1,4 @@
 <script setup>
-// marchio HUB FLAG (logo definitivo): lettere oblique bianche e tratto arancio.
-// tile = con il quadrato blu del logo; senza tile solo il segno, su fondo scuro.
 defineProps({ size: { type: Number, default: 28 }, tile: Boolean })
 </script>
 

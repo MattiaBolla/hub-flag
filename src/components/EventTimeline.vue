@@ -6,7 +6,6 @@ import { minuteOf } from '../assets/js/format.js'
 const props = defineProps({ match: { type: Object, required: true } })
 const onlyKey = ref(false)
 
-// icona e stile per ogni tipo di evento
 const meta = {
   kickoff: { icon: '▶', label: "Calcio d'inizio" },
   second_half: { icon: '▶', label: 'Secondo tempo' },
@@ -42,7 +41,6 @@ const isNeutral = (e) => !e.side
 
     <TransitionGroup tag="ol" name="ev" class="relative space-y-2">
       <li v-for="e in list" :key="e.id" class="flex" :class="isNeutral(e) ? 'justify-center' : e.side === 'away' ? 'justify-end' : 'justify-start'">
-        <!-- eventi "di sistema" (inizio, intervallo, fine) al centro -->
         <div v-if="isNeutral(e)" class="my-2 flex items-center gap-2 rounded-full bg-surface-2 px-4 py-1.5 text-xs font-bold text-muted">
           <span>{{ meta[e.type]?.icon }}</span> {{ e.text }}
           <span class="tabular font-semibold">· {{ e.score.home }}-{{ e.score.away }}</span>

@@ -2,18 +2,9 @@ import { computeStandings } from './standings.js'
 import { gameProgress } from './engine.js'
 import { createRng } from './rng.js'
 
-// ---------------------------------------------------------------------------
-// Final 8: accoppiamenti dei quarti (1-8, 4-5, 3-6, 2-7) secondo la classifica
-// generale attuale e probabilità di ogni squadra di qualificarsi ai quarti.
-// La probabilità si stima simulando (in base all'overall delle squadre) molte volte le partite ancora da finire
-// (quelle live ripartono dal punteggio attuale) e contando quante volte la
-// squadra chiude tra le prime 8.
-// ---------------------------------------------------------------------------
-
 const SIMS = 1500
 import { teamsById } from '../data/teams.js'
 
-// scarto medio atteso per punto di overall di differenza (tarato sul motore)
 const PTS_PER_OVR = 1.15
 const ovr = (team) => teamsById[team].overall ?? 75
 
@@ -53,14 +44,13 @@ export function quarterFinals(matches, competition) {
   const seeds = table.slice(0, 8).map((r, i) => ({ ...r, seed: i + 1, prob: prob(r.team) }))
   const s = (n) => seeds[n - 1]
   return {
-    final: !open.length, // classifica definitiva
+    final: !open.length,
     quarters: [
       { id: 'qf1', a: s(1), b: s(8) },
       { id: 'qf2', a: s(4), b: s(5) },
       { id: 'qf3', a: s(3), b: s(6) },
       { id: 'qf4', a: s(2), b: s(7) },
     ],
-    // squadre fuori dalle prime 8 che possono ancora entrarci
     contenders: table.slice(8).map((r, i) => ({ ...r, seed: i + 9, prob: prob(r.team) })).filter((r) => r.prob > 0),
   }
 }

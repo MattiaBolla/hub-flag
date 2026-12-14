@@ -27,7 +27,6 @@ const router = createRouter({
   scrollBehavior: (to, from, saved) => {
     if (saved) return saved
     if (to.hash) return { el: to.hash, top: 90, behavior: 'smooth' }
-    // cambiando solo i filtri della home non torniamo in cima
     if (to.path === from.path) return false
     return { top: 0 }
   },

@@ -10,7 +10,6 @@ import PlayerAvatar from '../components/PlayerAvatar.vue'
 import TeamLogo from '../components/TeamLogo.vue'
 import LogoMark from '../components/LogoMark.vue'
 
-// classifiche individuali (leader) e ricerca giocatori
 const route = useRoute()
 const router = useRouter()
 const { matches } = inject('matchcenter')
@@ -61,7 +60,6 @@ const found = computed(() => {
       />
     </div>
 
-    <!-- risultati della ricerca -->
     <div v-if="query.trim().length >= 2" class="card mb-10 overflow-hidden">
       <p class="px-6 pt-5 pb-3 font-bold">Risultati ({{ found.length }})</p>
       <p v-if="!found.length" class="px-6 pb-5 text-sm text-muted">Nessun giocatore trovato.</p>
@@ -76,14 +74,12 @@ const found = computed(() => {
       </div>
     </div>
 
-    <!-- classifiche individuali -->
     <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       <div v-for="b in leaderboards" :key="b.title" class="card overflow-hidden">
         <div class="flex items-center justify-between px-6 pt-5 pb-3">
           <div><p class="label text-muted">{{ b.group }}</p><p class="font-bold">{{ b.title }}</p></div>
           <LogoMark :size="16" />
         </div>
-        <!-- il primo in grande, gli altri in lista -->
         <router-link v-if="b.rows[0]" :to="`/giocatore/${b.rows[0].p.id}`" class="flex items-center gap-4 border-t border-line bg-accent-soft px-6 py-4">
           <PlayerAvatar :player="b.rows[0].p" class="h-14 w-14 border-2 border-accent text-sm" />
           <div class="min-w-0 flex-1">

@@ -3,9 +3,6 @@ import { teamsById } from '../data/teams.js'
 
 const code = (match, side) => teamsById[match[side]].short
 
-// vantaggio dell'attacco in base all'overall delle squadre (da -0.35 a +0.35):
-// le squadre più forti completano più passaggi, perdono meno palloni e
-// fanno più giocate lunghe, quindi vincono più spesso (ma non sempre)
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 function edge(match, off) {
   const o = teamsById[match[off]].overall ?? 75
@@ -13,16 +10,7 @@ function edge(match, off) {
   return clamp((o - d) / 130, -0.35, 0.35)
 }
 
-// ---------------------------------------------------------------------------
-// Motore di simulazione di una partita di flag football 5vs5 (regole IFAF
-// semplificate): due tempi da 20 minuti, campo da 50 yard, si parte dalla
-// propria linea delle 5 yard, 4 tentativi per passare metà campo e altri 4
-// per segnare. Touchdown 6 punti, trasformazione da 1 o 2 punti, safety 2.
-// Lo stesso motore serve sia per le partite già concluse (con rng col seme)
-// sia per quelle live (rng vero, avanzate da un timer).
-// ---------------------------------------------------------------------------
-
-export const HALF_LENGTH = 20 * 60 // secondi per tempo
+export const HALF_LENGTH = 20 * 60
 const FIELD = 50
 const MIDFIELD = 25
 
@@ -32,15 +20,15 @@ const emptyTeamStats = () => ({
   rushYards: 0,
   completions: 0,
   attempts: 0,
-  interceptions: 0, // intercetti subiti
-  sacks: 0, // sack effettuati in difesa
+  interceptions: 0,
+  sacks: 0,
   flagPulls: 0,
   firstDowns: 0,
   conversionsMade: 0,
   conversionsAtt: 0,
   turnoversOnDowns: 0,
   penalties: 0,
-  possession: 0, // secondi di possesso
+  possession: 0,
 })
 
 export function createMatch({ id, competition, girone, giornata, round, venue, field, home, away, kickoff, seed }) {
@@ -56,9 +44,9 @@ export function createMatch({ id, competition, girone, giornata, round, venue, f
     away,
     kickoff,
     seed,
-    status: 'scheduled', // scheduled | live | halftime | finished
+    status: 'scheduled',
     period: 0,
-    clock: 0, // secondi trascorsi nel tempo in corso
+    clock: 0,
     score: { home: 0, away: 0 },
     halfScores: [
       { home: 0, away: 0 },
@@ -87,11 +75,9 @@ function pstat(match, playerId) {
   return match.playerStats[playerId]
 }
 
-// sceglie un giocatore della squadra per ruolo (con qualche "preferito")
 function pickPlayer(match, side, roles, rng) {
   const teamId = match[side]
   const roster = rosterOf(teamId).filter((p) => roles.includes(p.position))
-  // il primo della lista è il titolare: lo favoriamo
   if (roster.length > 1 && rng.chance(0.55)) return roster[0]
   return rng.pick(roster)
 }
@@ -130,7 +116,6 @@ function scorePoints(match, side, pts) {
   match.halfScores[match.period - 1][side] += pts
 }
 
-// trasformazione dopo il touchdown
 function conversion(match, side, rng, created) {
   const two = rng.chance(0.3)
   const e = edge(match, side)
@@ -159,7 +144,6 @@ function conversion(match, side, rng, created) {
   )
 }
 
-// un singolo "snap": restituisce gli eventi creati
 function runPlay(match, rng) {
   const created = []
   const d = match.drive
@@ -176,10 +160,9 @@ function runPlay(match, rng) {
   const pInt = clamp(0.035 - e * 0.05, 0.01, 0.06)
   const pSack = pInt + clamp(0.04 - e * 0.04, 0.015, 0.06)
   let gained = 0
-  let endDrive = null // 'td' | 'turnover' | 'safety' | 'int'
+  let endDrive = null
 
   if (roll < pInt) {
-    // intercetto
     st.attempts++
     st.interceptions++
     pstat(match, qb.id).att++
@@ -205,7 +188,6 @@ function runPlay(match, rng) {
     }
     return created
   } else if (roll < pSack) {
-    // sack del rusher
     const rusher = pickPlayer(match, def, ['RS', 'S'], rng)
     gained = -rng.int(2, 6)
     dst.sacks++
@@ -224,7 +206,6 @@ function runPlay(match, rng) {
       text: `Sack di ${shortName(rusher)} (${gained} yd)`,
     }))
   } else if (roll < pSack + 0.045) {
-    // corsa
     const rb = pickPlayer(match, off, ['RB', 'QB', 'WR'], rng)
     gained = rng.chance(clamp(0.12 + e * 0.25, 0.03, 0.3)) ? rng.int(10, 30) : rng.int(-1, 7)
     st.rushYards += Math.min(gained, toGoal)
@@ -237,7 +218,6 @@ function runPlay(match, rng) {
       pstat(match, defender.id).flags++
     }
   } else if (roll < pSack + 0.075) {
-    // penalità: piccolo guadagno o perdita
     const onDefense = rng.chance(0.5)
     gained = onDefense ? 5 : -5
     ;(onDefense ? dst : st).penalties++
@@ -246,7 +226,6 @@ function runPlay(match, rng) {
       text: onDefense ? 'Penalità alla difesa: +5 yard' : "Penalità all'attacco: -5 yard",
     }))
   } else {
-    // passaggio
     const target = pickPlayer(match, off, ['WR', 'WR', 'RB', 'C'], rng)
     st.attempts++
     pstat(match, qb.id).att++
@@ -283,7 +262,6 @@ function runPlay(match, rng) {
     return created
   }
 
-  // avanzamento e gestione dei tentativi
   const before = d.ballOn
   d.ballOn = Math.max(1, d.ballOn + gained)
   if (before < MIDFIELD && d.ballOn >= MIDFIELD) {
@@ -298,14 +276,11 @@ function runPlay(match, rng) {
       type: 'turnover_downs', side: def, major: false,
       text: `Palla persa sui down: possesso ${code(match, def)}`,
     }))
-    // in flag football la nuova squadra riparte sempre dalle proprie 5
     startDrive(match, def)
   }
   return created
 }
 
-// fa avanzare la partita di "seconds" secondi di gioco.
-// Restituisce gli eventi nuovi (usati per le notifiche).
 export function advance(match, seconds, rng) {
   const created = []
   if (match.status === 'finished' || match.status === 'scheduled') return created
@@ -341,7 +316,6 @@ export function advance(match, seconds, rng) {
     }
     if (match.nextPlayIn <= 0) {
       created.push(...runPlay(match, rng))
-      // time out ogni tanto, quando si avvicina la fine del tempo
       if (match.clock > HALF_LENGTH - 240 && rng.chance(0.06)) {
         const side = rng.pick(['home', 'away'])
         if (match.timeouts[side] > 0) {
@@ -355,14 +329,12 @@ export function advance(match, seconds, rng) {
   return created
 }
 
-// avvio della partita (calcio d'inizio / lancio della moneta)
 export function start(match, rng) {
   match.timeouts = { home: 2, away: 2 }
   match.nextPlayIn = rng.int(10, 25)
   return [kickoff(match, 1, rng.chance(0.5) ? 'home' : 'away')]
 }
 
-// minuto di gioco "globale" (0..40) utile per barre di avanzamento
 export function gameProgress(match) {
   if (match.status === 'finished') return 1
   if (match.status === 'scheduled') return 0

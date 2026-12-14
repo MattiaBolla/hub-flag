@@ -7,8 +7,6 @@ import TeamLogo from './TeamLogo.vue'
 import PlayerAvatar from './PlayerAvatar.vue'
 import ScoreChart from './ScoreChart.vue'
 
-// Panoramica della partita: punteggio per tempo, numeri chiave,
-// migliori in campo, andamento del punteggio, riassunto e info sul campo
 const props = defineProps({ match: { type: Object, required: true } })
 const started = computed(() => props.match.status !== 'scheduled')
 
@@ -24,7 +22,6 @@ const meteo = computed(() => weather(props.match))
 <template>
   <div class="space-y-6">
     <template v-if="started">
-      <!-- punteggio per tempo -->
       <div>
         <p class="label mb-3 text-muted">Punteggio per tempo</p>
         <table class="w-full text-sm tabular">
@@ -47,7 +44,6 @@ const meteo = computed(() => weather(props.match))
         </table>
       </div>
 
-      <!-- numeri chiave -->
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div v-for="k in keyStats" :key="k.label" class="min-w-0 rounded-lg border border-line bg-tint p-3 sm:p-4">
           <p class="text-xs text-muted">{{ k.label }}</p>
@@ -61,7 +57,6 @@ const meteo = computed(() => weather(props.match))
         </div>
       </div>
 
-      <!-- migliori in campo per squadra -->
       <div>
         <p class="label mb-3 text-muted">Migliori in campo</p>
         <div class="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
@@ -80,14 +75,12 @@ const meteo = computed(() => weather(props.match))
         </div>
       </div>
 
-      <!-- andamento -->
       <div>
         <p class="label mb-3 text-muted">Andamento del punteggio</p>
         <ScoreChart :match="match" />
       </div>
     </template>
 
-    <!-- riassunto + info -->
     <div>
       <p class="label mb-2 text-muted">{{ match.status === 'finished' ? 'Com\'è andata' : 'La partita' }}</p>
       <p class="text-sm leading-relaxed">{{ recap(match) }}</p>

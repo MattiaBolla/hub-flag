@@ -4,12 +4,6 @@ import { HALF_LENGTH } from './engine.js'
 import { createRng } from './rng.js'
 import { statLine } from './playerStats.js'
 
-// ---------------------------------------------------------------------------
-// Statistiche "derivate" di una partita: migliori in campo, candidati MVP,
-// andamento del punteggio, riassunto testuale, meteo simulato.
-// ---------------------------------------------------------------------------
-
-// valore di una prestazione (per scegliere i migliori e i candidati MVP)
 export function impact(s) {
   if (!s) return 0
   return (s.passTd + s.recTd + s.rushTd + s.defTd) * 6 + s.defInt * 5 + s.sacks * 3 + s.flags + (s.passYds + s.recYds + s.rushYds) / 10 - s.int * 3
@@ -17,7 +11,6 @@ export function impact(s) {
 
 const statOf = (match, p) => match.playerStats[p.id]
 
-// migliori della squadra in questa partita: lanciatore, ricevitore, difensore
 export function leaders(match, side) {
   const roster = rosterOf(match[side]).filter((p) => statOf(match, p))
   const best = (fn) => [...roster].sort((a, b) => fn(statOf(match, b)) - fn(statOf(match, a)))[0]
@@ -34,7 +27,6 @@ export function leaders(match, side) {
   ].filter(Boolean)
 }
 
-// i 4 giocatori con la prestazione migliore (entrambe le squadre)
 export function mvpCandidates(match) {
   return Object.entries(match.playerStats)
     .map(([id, s]) => ({ player: playersById[id], score: impact(s), stats: s }))
@@ -43,10 +35,8 @@ export function mvpCandidates(match) {
     .slice(0, 4)
 }
 
-// riga di statistiche leggibile per un giocatore (stesse voci di tutta l'app)
 export { statLine }
 
-// punteggio nel tempo (per il grafico "andamento")
 export function scoreTimeline(match) {
   const pts = [{ t: 0, home: 0, away: 0 }]
   match.events.forEach((e) => {
@@ -60,7 +50,6 @@ export function scoreTimeline(match) {
   return pts
 }
 
-// riassunto automatico della partita
 export function recap(match) {
   const h = teamsById[match.home].name
   const a = teamsById[match.away].name
@@ -80,7 +69,6 @@ export function recap(match) {
   return `${w} batte ${l} ${ws}-${ls}. ${halves} In totale ${tds.length} touchdown.${star}`
 }
 
-// meteo simulato (stabile per partita)
 export function weather(match) {
   const rng = createRng('meteo-' + match.id)
   const sky = rng.pick(['Sereno', 'Poco nuvoloso', 'Nuvoloso', 'Sereno', 'Pioggia leggera'])

@@ -2,9 +2,6 @@
 import { ref } from 'vue'
 import { SunIcon, MoonIcon } from '@heroicons/vue/24/outline'
 
-// bottone fisso in basso a destra: passa dal tema chiaro ("positivo")
-// a quello scuro ("negativo"). La scelta resta salvata nel browser;
-// la prima volta segue il tema del sistema (vedi script in index.html).
 const isDark = ref(document.documentElement.classList.contains('dark'))
 
 function toggleTheme() {

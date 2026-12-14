@@ -15,12 +15,10 @@ const player = computed(() => playersById[route.params.id])
 const team = computed(() => player.value && teamsById[player.value.teamId])
 const s = computed(() => seasonStats(matches, route.params.id))
 
-// statistiche mostrate in base a cosa ha fatto il giocatore
 const cards = computed(() => {
   const v = s.value
   return [
     { label: 'Partite', value: v.games, show: true },
-    // le statistiche dell'app: QB solo se ha lanciato, ricevitore solo se ha ricevuto
     ...STATS.map((d) => ({ label: d.label, value: d.value(v), show: d.group === 'QB' ? v.att > 0 : d.group === 'WR' ? v.rec > 0 : true })),
   ].filter((c) => c.show)
 })

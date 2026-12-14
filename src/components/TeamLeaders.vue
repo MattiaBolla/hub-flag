@@ -1,6 +1,4 @@
 <script setup>
-// top 3 dei giocatori di una squadra per categoria (scheda squadra).
-// display (grid / hidden) lo decide chi lo usa, con class
 import PlayerAvatar from './PlayerAvatar.vue'
 defineProps({ leaders: { type: Array, required: true } })
 </script>

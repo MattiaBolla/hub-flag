@@ -1,8 +1,5 @@
 import { teams } from '../data/teams.js'
 
-// classifica di un girone calcolata dalle partite concluse
-// (vittoria 2 punti, pareggio 1, sconfitta 0; a parità conta la differenza punti)
-// senza girone: classifica generale di tutto il campionato
 export function computeStandings(matches, competition, girone = null) {
   const ids = teams.filter((t) => t.competition === competition && (!girone || t.girone === girone)).map((t) => t.id)
   const rows = Object.fromEntries(ids.map((id) => [id, { team: id, played: 0, won: 0, drawn: 0, lost: 0, pf: 0, pa: 0, points: 0, form: [] }]))

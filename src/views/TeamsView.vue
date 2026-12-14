@@ -11,7 +11,6 @@ const route = useRoute()
 const router = useRouter()
 const current = computed(() => competitions[route.query.c] || competitions.senior)
 const setComp = (id) => router.replace({ query: { c: id } })
-// squadre del campionato scelto, divise per girone
 const gironi = computed(() =>
   Object.keys(current.value.gironi).map((g) => ({ name: g, teams: teams.filter((t) => t.competition === current.value.id && t.girone === g) })),
 )

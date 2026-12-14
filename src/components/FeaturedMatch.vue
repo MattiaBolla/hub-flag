@@ -11,7 +11,6 @@ const lastEvent = computed(() => [...props.match.events].reverse().find((e) => e
 </script>
 
 <template>
-  <!-- partita in evidenza, card vetro sopra la foto -->
   <router-link :to="`/partita/${match.id}`" class="glass on-dark group block w-full !rounded-3xl p-6">
     <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-white/70">
       <span>{{ competitions[match.competition].name }}</span>

@@ -2,11 +2,6 @@ import { ref, reactive } from 'vue'
 import { teamsById } from '../data/teams.js'
 import { useFollow } from './follow.js'
 
-// ---------------------------------------------------------------------------
-// Notifiche in tempo reale: toast a schermo + storico nella campanella.
-// Facoltativi: suono e notifica di sistema quando la scheda non è in primo piano.
-// ---------------------------------------------------------------------------
-
 const toasts = ref([])
 const history = ref([])
 const unread = ref(0)
@@ -15,13 +10,11 @@ const settings = reactive(JSON.parse(localStorage.getItem('notify-settings') || 
   sound: false,
   onlyFollowed: false,
 })
-// eventi in "primo piano" per la pagina partita (es. banner TOUCHDOWN)
 const flash = ref(null)
 let id = 0
 
 const saveSettings = () => localStorage.setItem('notify-settings', JSON.stringify(settings))
 
-// titolo e tipo grafico di ciascun evento
 const kinds = {
   kickoff: { title: "Calcio d'inizio", tone: 'info' },
   touchdown: { title: 'Touchdown', tone: 'score' },
@@ -44,7 +37,6 @@ function beep(tone) {
     o.start()
     o.stop(ctx.currentTime + 0.35)
   } catch {
-    /* audio non disponibile */
   }
 }
 
@@ -65,11 +57,9 @@ function dismiss(toastId) {
   toasts.value = toasts.value.filter((t) => t.id !== toastId)
 }
 
-// riceve gli eventi nuovi di una partita e decide cosa mostrare
 function notifyEvents(match, events) {
   const { followsMatch } = useFollow()
   events.forEach((ev) => {
-    // un touchdown seguito dalla trasformazione: aggiorniamo il punteggio del toast
     if (ev.type === 'conversion') {
       const last = toasts.value.find((t) => t.matchId === match.id && t.type === 'touchdown')
       if (last) {

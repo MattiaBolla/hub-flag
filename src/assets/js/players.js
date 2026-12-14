@@ -1,13 +1,10 @@
 import { teams, competitions } from '../data/teams.js'
 import { createRng } from './rng.js'
 
-// Rose generate in automatico (nomi di fantasia, NON i veri tesserati).
-// Le foto sono ritratti stock di randomuser.me: da sostituire con quelle vere.
 const maleNames = ['Alessandro', 'Matteo', 'Lorenzo', 'Andrea', 'Gabriele', 'Riccardo', 'Tommaso', 'Edoardo', 'Federico', 'Giacomo', 'Pietro', 'Filippo', 'Nicolò', 'Simone', 'Davide', 'Leonardo', 'Francesco', 'Samuele', 'Christian', 'Michele', 'Stefano', 'Emanuele', 'Daniele', 'Jacopo', 'Elia', 'Mattia', 'Diego', 'Luca', 'Giulio', 'Tobia']
 const femaleNames = ['Giulia', 'Sofia', 'Aurora', 'Alice', 'Ginevra', 'Emma', 'Giorgia', 'Greta', 'Martina', 'Chiara', 'Beatrice', 'Anna', 'Sara', 'Francesca', 'Elisa', 'Noemi', 'Matilde', 'Camilla', 'Vittoria', 'Arianna', 'Marta', 'Ilaria', 'Valentina', 'Federica', 'Irene', 'Elena', 'Bianca', 'Nicole', 'Rebecca', 'Laura']
 const lastNames = ['Rossi', 'Russo', 'Ferrari', 'Esposito', 'Bianchi', 'Romano', 'Colombo', 'Ricci', 'Marino', 'Greco', 'Bruno', 'Gallo', 'Conti', 'De Luca', 'Mancini', 'Costa', 'Giordano', 'Rizzo', 'Lombardi', 'Moretti', 'Barbieri', 'Fontana', 'Santoro', 'Mariani', 'Rinaldi', 'Caruso', 'Ferrara', 'Galli', 'Martini', 'Leone', 'Longo', 'Gentile', 'Martinelli', 'Vitale', 'Serra', 'Coppola', 'De Santis', 'Marchetti', 'Parisi', 'Villa']
 
-// ruoli tipici di una rosa 5vs5
 export const positions = {
   QB: 'Quarterback',
   WR: 'Wide Receiver',

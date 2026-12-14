@@ -6,9 +6,6 @@ import { quarterFinals } from '../assets/js/bracket.js'
 import BracketGame from './BracketGame.vue'
 import TeamLogo from './TeamLogo.vue'
 
-// Tabellone della Final 8 in stile playoff NFL: i quattro quarti di finale,
-// due per lato, che convergono verso il trofeo. Per ogni squadra la
-// probabilità di qualificarsi ai quarti (si aggiorna con i risultati live).
 const props = defineProps({ competition: { type: String, required: true } })
 const { matches } = inject('matchcenter')
 const b = computed(() => quarterFinals(matches, props.competition))
@@ -37,7 +34,6 @@ const pct = (p) => Math.round(p * 100)
         <p></p>
         <p class="label text-center text-muted">Quarti · lato B</p>
 
-        <!-- lato sinistro: 1-8 e 4-5 -->
         <div class="relative h-[300px]">
           <div v-for="(g, i) in b.quarters.slice(0, 2)" :key="g.id" class="slot" :style="{ top: i ? '78%' : '22%' }">
             <BracketGame :game="g" :final="b.final" />
@@ -45,7 +41,6 @@ const pct = (p) => Math.round(p * 100)
           <span class="join right"></span>
         </div>
 
-        <!-- centro: trofeo -->
         <div class="relative h-[300px]">
           <span class="stub left"></span>
           <span class="stub right"></span>
@@ -56,7 +51,6 @@ const pct = (p) => Math.round(p * 100)
           </div>
         </div>
 
-        <!-- lato destro: 3-6 e 2-7 -->
         <div class="relative h-[300px]">
           <span class="join left"></span>
           <div v-for="(g, i) in b.quarters.slice(2)" :key="g.id" class="slot" :style="{ top: i ? '78%' : '22%' }">
@@ -66,7 +60,6 @@ const pct = (p) => Math.round(p * 100)
       </div>
     </div>
 
-    <!-- chi è fuori ma può ancora entrare -->
     <div v-if="b.contenders.length" class="flex flex-wrap items-center gap-2 border-t border-line px-6 py-4">
       <span class="label mr-2 text-muted">Ancora in corsa</span>
       <router-link
@@ -96,7 +89,6 @@ const pct = (p) => Math.round(p * 100)
   transform: translateY(-50%);
   z-index: 1;
 }
-/* linee del tabellone: "join" unisce i due quarti di un lato, "stub" porta al trofeo */
 .join {
   position: absolute;
   top: 22%;

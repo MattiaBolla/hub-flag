@@ -17,7 +17,6 @@ const current = computed(() => competitions[route.query.c] || competitions.senio
 const setComp = (id) => router.replace({ query: { c: id } })
 const gironi = computed(() => Object.keys(current.value.gironi))
 
-// numeri del campionato (come nelle schede torneo IFAF)
 const { matches } = inject('matchcenter')
 const compMatches = computed(() => matches.filter((m) => m.competition === current.value.id))
 const played = computed(() => compMatches.value.filter((m) => m.status === 'finished').length)
@@ -35,7 +34,6 @@ const statusOf = (list) => {
   return 'next'
 }
 
-// percorso della stagione: gironi → bowl interdivisionali → Final 8
 const phases = computed(() => {
   const c = current.value
   const girone = compMatches.value.filter((m) => m.phase === 'girone')
@@ -61,7 +59,6 @@ const phases = computed(() => {
 })
 const statusLabel = { done: 'Concluso', live: 'Live', next: 'In programma', forecast: 'Quarti' }
 
-// partite dei bowl: si parte da quello in corso, altrimenti dall'ultimo
 const bowlId = ref(null)
 const defaultBowl = () => (phases.value.find((p) => p.bowl && p.status === 'live') || phases.value.filter((p) => p.bowl).at(-1)).id
 watch(current, () => (bowlId.value = defaultBowl()), { immediate: true })
@@ -87,7 +84,6 @@ const openPhase = (p) => {
   <Marquee :items="Object.values(competitions).map((c) => c.fullName).concat(['Gironi', 'Bowl interdivisionali', 'Tabellone Final 8', 'Vittoria 2 punti · pareggio 1'])" outline />
 
   <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8">
-    <!-- scelta del campionato -->
     <div class="mb-10 flex flex-wrap gap-2">
       <button
         v-for="c in competitions"
@@ -98,7 +94,6 @@ const openPhase = (p) => {
       >{{ c.name }}</button>
     </div>
 
-    <!-- numeri del campionato -->
     <div class="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
       <div>
         <p class="label text-muted">Campionato</p>
@@ -112,7 +107,6 @@ const openPhase = (p) => {
       </div>
     </div>
 
-    <!-- percorso della stagione -->
     <div class="mb-6 flex items-end gap-6">
       <div><p class="label text-muted">Formula</p><h3 class="mt-1 heading text-2xl">Percorso della stagione</h3></div>
       <span class="mb-3 h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent"></span>
@@ -143,7 +137,6 @@ const openPhase = (p) => {
       </li>
     </ol>
 
-    <!-- tabellone Final 8 -->
     <div id="final8" class="mb-6 flex scroll-mt-24 items-end gap-6">
       <div><p class="label text-muted">Quarti di finale · probabilità di qualificazione</p><h3 class="mt-1 heading text-2xl">Tabellone Final 8</h3></div>
       <span class="mb-3 h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent"></span>
@@ -151,7 +144,6 @@ const openPhase = (p) => {
     </div>
     <Final8Bracket :competition="current.id" class="mb-16" />
 
-    <!-- classifica generale: le prime 8 vanno alla Final 8 -->
     <div class="mb-6 flex items-end gap-6">
       <div><p class="label text-muted">Gironi + interdivisionali</p><h3 class="mt-1 heading text-2xl">Classifica generale</h3></div>
       <span class="mb-3 h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent"></span>
@@ -161,7 +153,6 @@ const openPhase = (p) => {
       <StandingsTable :competition="current.id" :qualify="8" />
     </div>
 
-    <!-- partite dei bowl interdivisionali -->
     <div id="bowl" class="mb-6 flex scroll-mt-24 items-end gap-6">
       <div><p class="label text-muted">Squadre di gironi diversi · 4 partite a testa</p><h3 class="mt-1 heading text-2xl">Bowl interdivisionali</h3></div>
       <span class="mb-3 h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent"></span>
@@ -190,7 +181,6 @@ const openPhase = (p) => {
       </div>
     </div>
 
-    <!-- classifiche dei gironi -->
     <div id="gironi" class="mb-6 flex scroll-mt-24 items-end gap-6">
       <div><p class="label text-muted">Prima fase</p><h3 class="mt-1 heading text-2xl">Gironi</h3></div>
       <span class="mb-3 h-px flex-1 bg-gradient-to-r from-ink/25 to-transparent"></span>

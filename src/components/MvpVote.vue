@@ -6,7 +6,6 @@ import { teamsById } from '../assets/data/teams.js'
 import PlayerAvatar from './PlayerAvatar.vue'
 import LogoMark from './LogoMark.vue'
 
-// "Vota il miglior giocatore della partita"
 const props = defineProps({ match: { type: Object, required: true } })
 const { myVote, vote, results } = useVotes()
 const key = computed(() => 'mvp-' + props.match.id)
@@ -15,7 +14,6 @@ const candidates = computed(() => mvpCandidates(props.match))
 const voted = computed(() => myVote(key.value))
 const tally = computed(() => {
   const ids = candidates.value.map((c) => c.player.id)
-  // chi ha giocato meglio parte con più voti
   return results(key.value, ids, candidates.value.map((c) => 1 + c.score / 20))
 })
 const pctOf = (id) => tally.value.find((t) => t.option === id)?.pct ?? 0
@@ -42,7 +40,6 @@ const open = computed(() => props.match.status !== 'scheduled')
             :class="voted === c.player.id ? 'border-accent' : 'border-line bg-tint hover:bg-surface-2'"
             @click="vote(key, c.player.id)"
           >
-            <!-- barra della percentuale, visibile dopo aver votato -->
             <span v-if="voted" class="absolute inset-y-0 left-0 bg-accent/15 transition-all duration-700" :style="{ width: pctOf(c.player.id) + '%' }"></span>
             <span class="relative flex items-center gap-3">
               <PlayerAvatar :player="c.player" class="h-10 w-10 shrink-0 text-xs" />

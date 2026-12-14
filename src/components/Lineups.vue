@@ -8,7 +8,6 @@ import PlayerAvatar from './PlayerAvatar.vue'
 
 const props = defineProps({ match: { type: Object, required: true } })
 
-// riassunto della prestazione del giocatore in questa partita
 function line(p) {
   const s = props.match.playerStats[p.id]
   if (!s) return '—'

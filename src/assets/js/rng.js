@@ -1,5 +1,3 @@
-// generatore di numeri casuali "con seme": stessi semi => stessi risultati.
-// Serve per avere partite concluse sempre uguali a ogni ricarica della pagina.
 export function createRng(seed = 1) {
   let a = typeof seed === 'string' ? hash(seed) : seed >>> 0
   const next = () => {
@@ -17,7 +15,6 @@ export function createRng(seed = 1) {
   }
 }
 
-// rng "vero" per la parte live (stessa interfaccia)
 export const liveRng = {
   next: Math.random,
   int: (min, max) => Math.floor(Math.random() * (max - min + 1)) + min,

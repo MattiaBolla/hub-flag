@@ -6,7 +6,6 @@ import TeamLogo from './TeamLogo.vue'
 
 const props = defineProps({ match: { type: Object, required: true } })
 
-// righe delle statistiche: le stesse voci dei giocatori, sommate per squadra
 const rows = computed(() => {
   const h = teamTotals(props.match, 'home')
   const a = teamTotals(props.match, 'away')

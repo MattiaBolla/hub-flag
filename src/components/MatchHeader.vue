@@ -16,7 +16,6 @@ import LogoMark from './LogoMark.vue'
 const props = defineProps({ match: { type: Object, required: true } })
 const live = computed(() => isLive(props.match))
 
-// banner animato quando arriva un evento importante su questa partita
 const { flash } = useNotifications()
 const banner = ref(null)
 let hideTimer
@@ -30,7 +29,6 @@ watch(flash, (f) => {
 onUnmounted(() => clearTimeout(hideTimer))
 const bannerTitle = { touchdown: 'Touchdown.', safety: 'Safety.', interception: 'Intercetto.', fulltime: 'Finale.' }
 
-// bilancio stagionale delle due squadre (vittorie-sconfitte)
 const { matches } = useMatchCenter()
 const record = computed(() => {
   const rows = computeStandings(matches, props.match.competition, props.match.girone)
@@ -104,7 +102,6 @@ const countdown = computed(() => {
         </router-link>
       </div>
 
-      <!-- marcatori -->
       <div v-if="scorers('home').length || scorers('away').length" class="mt-8 grid grid-cols-2 gap-8 text-xs text-white/70">
         <ul class="space-y-1 text-right">
           <li v-for="e in scorers('home')" :key="e.id" class="truncate">{{ scorerLabel(e) }} <span class="ml-1 text-accent tabular">{{ minuteOf(e) }}</span></li>
@@ -115,7 +112,6 @@ const countdown = computed(() => {
       </div>
     </div>
 
-    <!-- banner evento live -->
     <Transition name="banner">
       <div v-if="banner" class="absolute inset-0 z-10 grid place-items-center bg-black/80 text-white backdrop-blur-sm">
         <div class="px-6 text-center">

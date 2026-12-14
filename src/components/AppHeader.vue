@@ -14,7 +14,6 @@ const menuItems = [
   { name: 'Statistiche', path: '/statistiche' },
 ]
 
-// menù a tendina su telefono: si chiude cambiando pagina, con Esc o toccando fuori
 const menuOpen = ref(false)
 const header = ref(null)
 const route = useRoute()
@@ -26,7 +25,6 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
 </script>
 
 <template>
-  <!-- barra fissa color carta con bordo spesso: logo, menu a blocchi, live e notifiche -->
   <header ref="header" class="sticky top-0 z-30 border-b border-glass bg-bar shadow-[0_8px_30px_-20px_rgb(18_20_42/0.4)] backdrop-blur-2xl backdrop-saturate-150">
     <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:px-8">
       <router-link to="/" class="group flex items-center gap-2.5">
@@ -66,7 +64,6 @@ onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); docum
         </button>
       </div>
     </div>
-    <!-- menu mobile: tendina sotto la barra -->
     <Transition name="drop">
       <nav
         v-if="menuOpen"

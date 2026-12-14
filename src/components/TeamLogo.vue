@@ -2,8 +2,6 @@
 import { computed, ref, watch } from 'vue'
 import { teamsById } from '../assets/data/teams.js'
 
-// logo della squadra (dal sito FIDAF) su fondo bianco; se non si carica
-// mostriamo la sigla della squadra
 const props = defineProps({
   team: { type: String, required: true },
   size: { type: Number, default: 28 },

@@ -4,12 +4,10 @@ import { teamsById } from '../assets/data/teams.js'
 import { useVotes } from '../assets/js/votes.js'
 import TeamLogo from './TeamLogo.vue'
 
-// pronostico dei tifosi "Chi vincerà?" (spunto dal Game Centre IFAF)
 const props = defineProps({ match: { type: Object, required: true } })
 const { myVote, vote, results } = useVotes()
 const key = computed(() => 'pronostico-' + props.match.id)
 
-// i voti simulati degli altri tifosi seguono l'overall: la squadra più forte parte favorita
 const weights = computed(() => {
   const d = (teamsById[props.match.home].overall - teamsById[props.match.away].overall) / 12
   return [Math.exp(d / 2), Math.exp(-d / 2)]

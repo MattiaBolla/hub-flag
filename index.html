@@ -8,7 +8,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
     <script>
-      // tema scelto (o quello del sistema) applicato prima del caricamento, senza lampi
       try {
         const t = localStorage.getItem('hubflag-theme')
         if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')

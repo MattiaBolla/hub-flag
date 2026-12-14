@@ -28,7 +28,6 @@ const tabs = [
 const tab = ref('panoramica')
 watch(() => route.params.id, () => (tab.value = 'panoramica'))
 
-// precedenti tra le due squadre
 const h2h = computed(() =>
   match.value
     ? matches.filter((m) => m.id !== match.value.id && m.status === 'finished' && [m.home, m.away].sort().join() === [match.value.home, match.value.away].sort().join())

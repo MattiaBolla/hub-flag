@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue'
-// foto del giocatore (stock); se l'immagine non si carica mostriamo le iniziali
 const props = defineProps({ player: { type: Object, required: true }, color: { type: String, default: '#262626' } })
 const failed = ref(false)
 </script>
