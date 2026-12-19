@@ -67,20 +67,23 @@ const marquee = computed(() => (match.value ? [teamsById[match.value.home].name,
           </div>
           <Lineups v-else :match="match" />
         </div>
+
+        <div class="mt-6 grid items-start gap-6 md:grid-cols-2">
+          <MvpVote :match="match" />
+          <Prediction :match="match" />
+        </div>
       </div>
 
       <aside class="min-w-0 space-y-6 lg:pt-[3.75rem]">
-        <MvpVote :match="match" />
-        <Prediction :match="match" />
+        <div class="card overflow-hidden">
+          <p class="px-6 pt-5 pb-2 font-bold">Classifica · {{ match.girone }}</p>
+          <StandingsTable compact :competition="match.competition" :girone="match.girone" :highlight="[match.home, match.away]" />
+        </div>
         <div v-if="h2h.length" class="card overflow-hidden">
           <p class="px-6 pt-5 pb-3 font-bold">Precedenti</p>
           <div class="divide-y divide-line border-t border-line">
             <MatchRow v-for="m in h2h" :key="m.id" :match="m" />
           </div>
-        </div>
-        <div class="card overflow-hidden">
-          <p class="px-6 pt-5 pb-2 font-bold">Classifica · {{ match.girone }}</p>
-          <StandingsTable compact :competition="match.competition" :girone="match.girone" :highlight="[match.home, match.away]" />
         </div>
       </aside>
     </div>

@@ -120,12 +120,12 @@ const teamLeaders = computed(() => {
             <router-link :to="`/campionati?c=${team.competition}`" class="label block border-t border-line px-6 py-3 text-accent hover:underline">Classifica completa ↗</router-link>
           </div>
 
-          <TeamLeaders :leaders="teamLeaders" class="hidden lg:grid" />
-
           <div v-if="upcoming.length" class="card overflow-hidden">
             <p class="px-6 pt-5 pb-3 font-bold">Prossime partite</p>
             <div class="divide-y divide-line border-t border-line"><MatchRow v-for="m in upcoming" :key="m.id" :match="m" /></div>
           </div>
+
+          <TeamLeaders :leaders="teamLeaders" class="hidden lg:grid" />
         </div>
         <div class="card overflow-hidden">
           <p class="px-6 pt-5 pb-3 font-bold">Risultati</p>
